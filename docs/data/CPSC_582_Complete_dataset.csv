@@ -1,0 +1,541 @@
+﻿Category,Time Pressure (Minutes),Time Taken (Minutes),Confidence,Result Satisfaction,External Influences,Any other Comments,Cleaned Time Pressure,Cleaned time taken
+Food,5 minutes,10 minutes,2,3,Friends/Family,,5,10
+Other,Immediately,Immediately,3,4,Recommendations,,0,0
+Clothing,10 minutes,2 minutes,4,5,None,,10,2
+Places to go,5 minutes,5 minutes,5,5,None,,5,5
+Activity,15 minutes,10 minutes,4,4,Environment,,15,10
+Clothing,10 minutes,20 minutes,3,3,Recommendations,,10,20
+Activity,10 minutes,10 minutes,4,5,Friends/Family,,10,10
+Food,1 hour,1 hour,3,3,Friends/Family,,60,60
+Other,30 minutes,30 minutes,4,3,Social Pressure,,30,30
+Places to go,5 minutes,10 minutes,4,4,Environment,,5,10
+Clothing,10 minutes,10 minutes,5,5,None,,10,10
+Food,5 minutes,2 minutes,3,5,None,,5,2
+Places to go,10 minutes,15 minutes,4,5,Recommendations,,10,15
+Activity,20 minutes,30 minutes,4,5,None,,20,30
+Other,1 hour,1.5 hours,4,2,Social Pressure,,60,90
+Food,10 minutes,15 minutes,3,4,Recommendations,,10,15
+Clothing,5 minutes,10 minutes,4,4,None,,5,10
+Other,15 minutes,15 minutes,5,5,None,,15,15
+Activity,30 minutes,20 minutes,4,4,None,,30,20
+Other,1 hour,30 minutes,4,5,Other,,60,30
+Places to go,45 minutes,1 hour,3,2,Environment,,45,60
+Clothing,10 minutes,15 minutes,4,4,Friends/Family,,10,15
+Food,30 minutes,1 hour,4,5,Recommendations,,30,60
+Other,25 minutes,40 minutes,2,4,Recommendations,,25,40
+Activity,15 minutes,25 minutes,4,3,Environment,,15,25
+Places to go,30 minutes,13 minutes,4,3,Friends/Family,,30,13
+Activity,20 minutes,15 minutes,4,3,Other,,20,15
+Activity,10 minutes,3 hours,4,4,Recommendations,,10,180
+Food,20 minutes,15 minutes,4,5,Friends/Family,,20,15
+Clothing,10 minutes,10 minutes,3,4,Other,,10,10
+Places to go,20 minutes,15 minutes,3,4,None,,20,15
+Activity,30 minutes,1 hour,2,3,Friends/Family,,30,60
+Food,20 minutes,35 minutes,4,4,Recommendations,,20,35
+Other,15 minutes,25 minutes,4,4,Environment,,15,25
+Other,5 minutes,15 minutes,2,1,Social Pressure,,5,15
+Activity,10 minutes,15 minutes,3,4,Environment,,10,15
+Food,15 minutes,30 minutes,4,4,Recommendations,,15,30
+Clothing,20 minutes,15 minutes,4,3,Recommendations,,20,15
+Activity,15 minutes,15 minutes,4,5,Recommendations,,15,15
+Places to go,5 minutes,10 minutes,4,5,Friends/Family,,5,10
+Food,10 minutes,15 minutes,3,3,Social Pressure,,10,15
+Clothing,15 minutes,20 minutes,4,4,Friends/Family,,15,20
+Places to go,20 minutes,15 minutes,4,5,Other,,20,15
+Activity,25 minutes,30 minutes,5,4,Recommendations,,25,30
+Other,12 minutes,15 minutes,3,2,Environment,,12,15
+Activity,20 minutes,30 minutes,4,5,Recommendations,,20,30
+Clothing,20 minutes,10 minutes,3,4,Recommendations,,20,10
+Places to go,15 minutes,25 minutes,4,5,Environment,,15,25
+Other,20 minutes,30 minutes,2,1,Environment,,20,30
+Clothing,10 minutes,20 minutes,3,4,Recommendations,,10,20
+Places to go,20 minutes,45 minutes,4,5,Friends/Family,,20,45
+Activity,30 minutes,20 minutes,3,4,Environment,,30,20
+Other,15 minutes,20 minutes,4,5,Other,,15,20
+Clothing,1 min,30 secs,5,5,Environment,,1,0.5
+Study Spots,1 min,30 secs,4,5,Friends/Family,,1,0.5
+Food,5 min,1 min,5,4,Recommendations,,5,1
+Other,2 min,2 min,3,3,Social Pressure,,2,2
+Study Spots,N/A,1 min,5,5,Environment,,,1
+Places to go,2 min,5 min,2,4,Recommendations,,2,5
+Food,1 min,30 secs,5,5,None,,1,0.5
+Other,2 min,2 min,3,4,Recommendations,,2,2
+Clothing,5 min,5 min,5,5,Environment,,5,5
+Activity,30 min,15 min,5,4,Recommendations,,30,15
+Food,15 minutes,5 minutes,5,5,None,,15,5
+Clothing,10 minutes,2 minutes,4,5,None,,10,2
+Food,30 minutes,5 minutes,4,5,Friends/Family,,30,5
+Activity,5 minutes,1 minute,3,1,Recommendations,,5,1
+Places to go,20 min,5 min,2,5,Friends/Family,,20,5
+Food,5 min,5 min,3,5,Friends/Family,,5,5
+Other,4 minutes,1 minute,2,5,Social Pressure,,4,1
+Activity,1 day,3 hours,2,1,Environment,,1440,180
+Places to go,5 minutes,5 minutes,2,4,Friends/Family,,5,5
+Food,2 hours,5 minutes,3,2,None,,120,5
+Other,1 hour,15 minutes,4,4,Friends/Family,,60,15
+Food,2 minutes,1 minute,1,1,Environment,,2,1
+Activity,30 minutes,40 minutes,2,2,Friends/Family,,30,40
+Clothing,5 days,2 days,4,5,Friends/Family,,7200,2880
+Other,10 minutes,9 minutes,1,3,Social Pressure,,10,9
+Other,5 minutes,5 minutes,2,5,None,,5,5
+Food,5 minutes,2 minutes,4,5,None,,5,2
+Activity,20 minutes,15 minutes,4,5,Recommendations,,20,15
+Food,10 minutes,5 minutes,2,1,Recommendations,,10,5
+Food,30 minutes,25 minutes,1,1,Recommendations,,30,25
+Other,15 minutes,2 minutes,4,5,None,,15,2
+Food,5 minutes,5 minutes,3,4,None,,5,5
+Activity,30 minutes,25 minutes,4,4,None,,30,25
+Places to go,5 minutes,3 minutes,4,5,Friends/Family,,5,3
+Food,20 minutes,8 min,4,4,None,,20,8
+Food,10 min,5 minutes,5,5,Environment,,10,5
+Clothing,5 min,3 min,3,3,None,,5,3
+Places to go,1 hour,35 min,4,5,Friends/Family,,60,35
+Activity,45 minutes,28 minutes,4,4,Environment,,45,28
+Other,2 minutes,1 min,2,2,Social Pressure,,2,1
+Food,30 mins,12 minutes,5,5,None,,30,12
+Study Spots,15 minutes,6 minutes,3,3,None,,15,6
+Food,5 min,2 min,2,1,Social Pressure,,5,2
+Places to go,40 minutes,18 minutes,4,4,Recommendations,,40,18
+Activity,25 min,20 min,5,5,Friends/Family,,25,20
+Clothing,10 minutes,4 minutes,4,4,None,,10,4
+Other,Immediately,0,1,1,Social Pressure,,,0
+Food,1 hr,25 min,5,5,None,,60,25
+Food,8 minutes,3 minutes,3,3,None,,8,3
+Places to go,50 minutes,30 minutes,5,5,Friends/Family,,50,30
+Activity,30 min,22 min,4,4,Environment,,30,22
+Clothing,3 minutes,1 minute,2,2,Recommendations,,3,1
+Other,20 min,10 min,4,4,None,,20,10
+Food,12 minutes,4 minutes,5,5,None,,12,4
+Food,25 minutes,10 minutes,4,4,Environment,,25,10
+Activity,1 hr,40 minutes,5,5,Friends/Family,,60,40
+Places to go,35 minutes,25 minutes,4,5,Environment,,35,25
+Other,10 minutes,3 minutes,3,3,None,,10,3
+Food,15 min,6 min,4,4,None,,15,6
+Clothing,7 minutes,2 minutes,2,2,Social Pressure,,7,2
+Food,3 minutes,1 minute,1,1,Social Pressure,,3,1
+Study Spots,20 minutes,8 minutes,3,3,None,,20,8
+Places to go,45 minutes,32 minutes,5,5,Friends/Family,,45,32
+Activity,50 minutes,38 minutes,4,4,Environment,,50,38
+Food,18 minutes,7 minutes,4,4,None,,18,7
+Other,12 minutes,5 minutes,3,3,None,,12,5
+Clothing,6 minutes,3 minutes,3,3,None,,6,3
+Food,40 minutes,15 minutes,5,5,None,,40,15
+Activity,30 minutes,25 minutes,4,4,Recommendations,,30,25
+Places to go,1 hr,45 minutes,5,5,Friends/Family,,60,45
+Food,10 minutes,4 minutes,3,3,None,,10,4
+Other,5 minutes,2 minutes,2,2,Social Pressure,,5,2
+Clothing,8 minutes,3 minutes,3,3,Environment,,8,3
+Food,2 minutes,1 minute,1,1,Social Pressure,,2,1
+Activity,35 minutes,28 minutes,4,4,Environment,,35,28
+Places to go,25 minutes,18 minutes,4,4,None,,25,18
+Food,12 minutes,5 minutes,5,5,None,,12,5
+Other,15 minutes,6 minutes,3,3,None,,15,6
+Clothing,4 minutes,2 minutes,2,2,Recommendations,,4,2
+Food,30 minutes,10 minutes,4,4,None,,30,10
+Activity,55 minutes,42 minutes,5,5,Friends/Family,,55,42
+Places to go,20 minutes,14 minutes,4,4,Environment,,20,14
+Study Spots,10 minutes,4 minutes,3,3,None,,10,4
+Clothing,15 min,5 min,4,4,Social Pressure,,15,5
+Other,30 min,10 min,3,2,Other,Wether to go to bed or stay up longer at night before a work day,30,10
+Food,5 min,3 min,4,4,Friends/Family,,5,3
+Food,20 min,20 min,3,5,Friends/Family,,20,20
+Other,3 min,2 min,4,1,Other,,3,2
+Places to go,2 hrs,40 min,5,3,Friends/Family,,120,40
+Study Spots,20 min,10 min,5,5,Environment,,20,10
+Clothing,3 min,2 min,4,2,Environment,To wear gloves or not,3,2
+Food,4 min,4 min,5,4,Environment,Too cold for an ice Capp,4,4
+Clothing,12 min,4 min,4,3,Environment,Choosing between two sweaters,12,4
+Food,8 min,5 min,3,3,None,,8,5
+Other,2 min,1 min,2,1,Social Pressure,,2,1
+Places to go,1 hr,30 min,5,4,Friends/Family,,60,30
+Activity,50 min,35 min,4,4,Environment,,50,35
+Food,6 min,3 min,4,4,Friends/Family,,6,3
+Study Spots,25 min,12 min,5,5,Environment,,25,12
+Clothing,4 min,2 min,3,2,Recommendations,,4,2
+Other,10 min,4 min,3,2,Other,Deciding whether to clean now or later,10,4
+Food,3 min,1 min,1,1,Social Pressure,,3,1
+Places to go,2 hrs,50 min,5,4,Friends/Family,,120,50
+Activity,40 min,28 min,4,4,Environment,,40,28
+Food,12 min,6 min,4,4,None,,12,6
+Clothing,7 min,3 min,3,3,None,,7,3
+Other,5 min,2 min,2,2,Social Pressure,,5,2
+Food,15 min,10 min,5,5,None,,15,10
+Places to go,30 min,20 min,4,4,Environment,,30,20
+Activity,1 hr,42 min,5,5,Friends/Family,,60,42
+Food,9 min,4 min,3,3,None,,9,4
+Clothing,6 min,2 min,2,2,Environment,,6,2
+Other,4 min,1 min,1,1,Social Pressure,,4,1
+Food,20 min,12 min,5,5,None,,20,12
+Places to go,45 min,32 min,4,4,Recommendations,,45,32
+Activity,55 min,40 min,5,5,Friends/Family,,55,40
+Study Spots,18 min,8 min,3,3,None,,18,8
+Food,10 min,5 min,4,4,Environment,,10,5
+Clothing,3 min,1 min,2,2,Social Pressure,,3,1
+Other,8 min,3 min,3,2,Other,Deciding whether to reply to a text now,8,3
+Food,25 min,15 min,5,5,None,,25,15
+Activity,35 min,25 min,4,4,Environment,,35,25
+Places to go,1 hr,48 min,5,5,Friends/Family,,60,48
+Food,14 min,6 min,4,4,None,,14,6
+Clothing,9 min,4 min,3,3,None,,9,4
+Other,6 min,2 min,2,1,Social Pressure,,6,2
+Food,18 min,7 min,4,4,None,,18,7
+Activity,45 min,33 min,4,4,Recommendations,,45,33
+Places to go,28 min,18 min,4,4,None,,28,18
+Food,10 minutes,3 minutes,4,5,None,,10,3
+Clothing,8 minutes,2 minutes,4,5,None,,8,2
+Food,25 minutes,6 minutes,5,5,Friends/Family,,25,6
+Activity,3 minutes,1 minute,2,1,Social Pressure,,3,1
+Activity,12 hours,4 hours,2,1,Environment,,720,240
+Places to go,10 minutes,8 minutes,3,4,Friends/Family,,10,8
+Food,1 hour,7 minutes,3,3,None,,60,7
+Other,45 minutes,12 minutes,4,4,Friends/Family,,45,12
+Food,4 minutes,1 minute,1,1,Environment,,4,1
+Other,20 minutes,15 minutes,2,3,Social Pressure,,20,15
+Food,30 minutes,5 minutes,4,5,None,,30,5
+Clothing,6 minutes,3 minutes,3,4,Environment,,6,3
+Food,12 minutes,4 minutes,5,5,None,,12,4
+Activity,2 hours,1 hour,3,2,Recommendations,,120,60
+Places to go,15 minutes,10 minutes,3,4,Friends/Family,,15,10
+Other,5 minutes,3 minutes,2,2,Other,,5,3
+Food,18 minutes,6 minutes,4,4,None,,18,6
+Clothing,4 minutes,2 minutes,3,3,None,,4,2
+Food,2 hours,10 minutes,3,2,None,,120,10
+Activity,1 day,5 hours,2,1,Environment,,1440,300
+Places to go,8 minutes,6 minutes,2,3,Friends/Family,,8,6
+Food,3 minutes,1 minute,1,1,Social Pressure,,3,1
+Other,30 minutes,10 minutes,4,4,Friends/Family,,30,10
+Clothing,7 minutes,3 minutes,4,5,None,,7,3
+Food,20 minutes,5 minutes,5,5,None,,20,5
+Activity,6 minutes,2 minutes,2,1,Social Pressure,,6,2
+Places to go,1 hour,30 minutes,4,4,Environment,,60,30
+Food,15 minutes,4 minutes,4,4,None,,15,4
+Other,12 minutes,8 minutes,3,3,Other,,12,8
+Food,5 minutes,2 minutes,2,2,Environment,,5,2
+Clothing,9 minutes,4 minutes,4,5,None,,9,4
+Food,40 minutes,10 minutes,5,5,Friends/Family,,40,10
+Activity,3 hours,1 hour,3,2,Environment,,180,60
+Places to go,20 minutes,15 minutes,3,4,Friends/Family,,20,15
+Food,6 minutes,3 minutes,3,3,None,,6,3
+Other,10 minutes,5 minutes,2,2,Social Pressure,,10,5
+Food,25 minutes,7 minutes,4,5,None,,25,7
+Study Spots,30 minutes,12 minutes,4,4,Environment,,30,12
+Food,15 minutes,5 minutes,5,5,None,,15,5
+Clothing,10 minutes,2 minutes,4,5,None,,10,2
+Food,30 minutes,5 minutes,4,5,Friends/Family,,30,5
+Activity,5 minutes,1 minute,3,1,Recommendations,,5,1
+Activity,1 day,3 hours,2,1,Environment,,1440,180
+Places to go,5 minutes,5 minutes,2,4,Friends/Family,,5,5
+Food,2 hours,5 minutes,3,2,None,,120,5
+Other,1 hour,15 minutes,4,4,Friends/Family,,60,15
+Food,2 minutes,1 minute,1,1,Environment,,2,1
+Other,10 minutes,9 minutes,1,3,Social Pressure,,10,9
+Other,5 minutes,5 minutes,2,5,None,,5,5
+Food,10 minutes,3 minutes,4,5,None,,10,3
+Other,25 minutes,10 minutes,3,3,Friends/Family,,25,10
+Clothing,8 minutes,2 minutes,4,5,None,,8,2
+Food,2 hours,8 minutes,3,4,Recommendations,,120,8
+Activity,5 minutes,1 minute,2,1,Social Pressure,,5,1
+Places to go,15 minutes,7 minutes,4,4,Friends/Family,,15,7
+Other,1 hour,12 minutes,4,4,Other,,60,12
+Food,N/A,6 minutes,5,5,None,,,6
+Activity,2 hours,20 minutes,3,3,Environment,,120,20
+Food,30 minutes,10 minutes,4,5,Friends/Family,,30,10
+Other,3 minutes,1 minute,1,1,Social Pressure,,3,1
+Clothing,12 minutes,4 minutes,4,5,None,,12,4
+Food,20 minutes,8 minutes,4,4,None,,20,8
+Activity,1 day,1 hour,2,2,Recommendations,,1440,60
+Places to go,10 minutes,5 minutes,3,4,Other,,10,5
+Other,40 minutes,15 minutes,3,3,Friends/Family,,40,15
+Food,5 minutes,2 minutes,2,2,Environment,,5,2
+Study Spots,20 minutes,5 minutes,4,4,None,,20,5
+Activity,3 hours,1 hour,3,3,Environment,,180,60
+Food,12 minutes,4 minutes,5,5,None,,12,4
+Other,15 minutes,6 minutes,3,3,Other,,15,6
+Clothing,6 minutes,3 minutes,3,4,Environment,,6,3
+Places to go,25 minutes,10 minutes,4,4,Friends/Family,,25,10
+Food,18 minutes,5 minutes,4,5,None,,18,5
+Other,2 minutes,30seconds,3,1,Social Pressure,,2,0.5
+Other,30 minutes,1 minute,5,5,Other,,30,1
+Food,N/A,5 minutes,4,5,Other,,,5
+Food,N/A,2min,5,5,Recommendations,,,2
+Other,30min,5min,2,3,Other,,30,5
+Activity,1 hour,5-10 minutes,3,3,Other,,60,5
+Food,N/A,15 min,4,5,Other,,,15
+Activity,1hour,10 min,3,3,Recommendations,,60,10
+Activity,10 min,7-8min,3,4,None,,10,7
+Places to go,5min,3 min,4,4,Other,,5,3
+Activity,1day,20-25min,2,3,Friends/Family,,1440,20
+Places to go,20min,10min,4,4,Other,,20,10
+Study Spots,15min,2 min,5,5,None,,15,2
+Other,N/A,10min,2,3,Friends/Family,,,10
+Food,30-35 min,10min,3,5,None,,30,10
+Places to go,20 min,3 min,4,4,Social Pressure,,20,3
+Food,30,4,4,3,None,,30,4
+Food,10,8,5,5,Recommendations,,10,8
+Study Spots,10,2,3,3,None,,10,2
+Other,5,5,1,2,None,,5,5
+Other,50,10,5,5,Friends/Family,,50,10
+Places to go,20,12,4,5,Friends/Family,,20,12
+Clothing,4,4,3,3,None,,4,4
+Food,5,5,5,5,Environment,,5,5
+Food,60,30,5,5,None,,60,30
+Places to go,20,6,4,5,Environment,,20,6
+Food,22,7,4,4,None,,22,7
+Other,14,6,3,3,Other,,14,6
+Clothing,9,3,3,3,None,,9,3
+Food,35,15,5,5,Environment,,35,15
+Activity,120,55,3,3,Environment,,120,55
+Places to go,28,12,4,4,Friends/Family,,28,12
+Food,18,5,4,4,None,,18,5
+Other,6,2,2,2,Social Pressure,,6,2
+Food,40,20,5,5,None,,40,20
+Study Spots,15,5,4,4,None,,15,5
+Clothing,7,3,3,3,Environment,,7,3
+Food,12,4,3,3,None,,12,4
+Activity,95,48,4,4,Recommendations,,95,48
+Places to go,32,14,4,4,Other,,32,14
+Food,10,3,2,2,Environment,,10,3
+Other,20,9,3,3,Friends/Family,,20,9
+Food,26,8,4,4,None,,26,8
+Clothing,5,2,2,2,None,,5,2
+Food,30,12,5,5,None,,30,12
+Activity,140,70,4,4,Environment,,140,70
+Places to go,45,20,4,4,Friends/Family,,45,20
+Food,16,6,4,4,None,,16,6
+Other,18,7,3,3,Other,,18,7
+Clothing,8,3,3,3,None,,8,3
+Food,28,9,5,5,Environment,,28,9
+Activity,110,50,4,4,Recommendations,,110,50
+Places to go,36,15,4,4,Friends/Family,,36,15
+Food,14,5,3,3,None,,14,5
+Other,12,4,2,2,Social Pressure,,12,4
+Clothing,6,3,3,3,None,,6,3
+Food,32,10,5,5,None,,32,10
+Activity,125,60,4,4,Environment,,125,60
+Places to go,44,20,4,4,Friends/Family,,44,20
+Food,20,7,4,4,None,,20,7
+Other,18,7,3,3,Other,,18,7
+Clothing,8,3,3,3,None,,8,3
+Food,26,9,5,5,Environment,,26,9
+Activity,135,65,4,4,Environment,,135,65
+Places to go,46,22,4,4,Other,,46,22
+Food,14,5,3,3,None,,14,5
+Other,10,3,2,2,Social Pressure,,10,3
+Clothing,7,3,3,3,None,,7,3
+Food,30,10,5,5,None,,30,10
+Activity,150,70,4,4,Environment,,150,70
+Places to go,52,25,4,4,Friends/Family,,52,25
+Food,25,8,4,4,None,,25,8
+Other,22,10,3,3,Other,,22,10
+Clothing,11,4,4,4,None,,11,4
+Food,18,6,4,4,None,,18,6
+Activity,85,40,3,3,Environment,,85,40
+Places to go,30,12,4,4,Friends/Family,,30,12
+Food,12,4,3,3,None,,12,4
+Other,9,3,2,2,Social Pressure,,9,3
+Clothing,6,3,3,3,Environment,,6,3
+Food,34,12,5,5,None,,34,12
+Activity,130,60,4,4,Environment,,130,60
+Places to go,48,22,4,4,Friends/Family,,48,22
+Food,20,7,4,4,None,,20,7
+Other,18,8,3,3,Other,,18,8
+Clothing,8,3,3,3,None,,8,3
+Food,30,10,5,5,None,,30,10
+Activity,140,70,4,4,Recommendations,,140,70
+Places to go,50,25,4,4,Environment,,50,25
+Food,22,8,4,4,None,,22,8
+Other,15,6,3,3,Other,,15,6
+Clothing,7,3,3,3,None,,7,3
+Food,28,9,5,5,Environment,,28,9
+Activity,105,50,4,4,Environment,,105,50
+Places to go,36,15,4,4,Friends/Family,,36,15
+Food,18,6,4,4,None,,18,6
+Other,20,8,3,3,Other,,20,8
+Clothing,9,4,4,4,None,,9,4
+Food,24,8,4,4,None,,24,8
+Activity,115,55,4,4,Environment,,115,55
+Places to go,40,18,4,4,Other,,40,18
+Food,16,5,3,3,None,,16,5
+Other,12,4,2,2,Social Pressure,,12,4
+Clothing,6,3,3,3,None,,6,3
+Food,32,10,5,5,None,,32,10
+Activity,125,60,4,4,Recommendations,,125,60
+Places to go,44,20,4,4,Friends/Family,,44,20
+Food,20,7,4,4,None,,20,7
+Other,18,7,3,3,Other,,18,7
+Clothing,8,3,3,3,None,,8,3
+Food,26,9,5,5,Environment,,26,9
+Activity,135,65,4,4,Environment,,135,65
+Places to go,46,22,4,4,Other,,46,22
+Food,14,5,3,3,None,,14,5
+Other,10,3,2,2,Social Pressure,,10,3
+Clothing,7,3,3,3,None,,7,3
+Food,30,10,5,5,None,,30,10
+Activity,150,70,4,4,Environment,,150,70
+Places to go,52,25,4,4,Friends/Family,,52,25
+Food,21,6,4,4,None,,21,6
+Other,17,7,3,3,Other,,17,7
+Clothing,10,4,4,4,None,,10,4
+Food,19,6,4,4,None,,19,6
+Activity,92,44,3,3,Environment,,92,44
+Places to go,27,11,4,4,Friends/Family,,27,11
+Food,11,3,3,3,None,,11,3
+Other,7,2,2,2,Social Pressure,,7,2
+Clothing,5,2,2,2,None,,5,2
+Food,33,11,5,5,None,,33,11
+Activity,118,58,4,4,Environment,,118,58
+Places to go,41,19,4,4,Other,,41,19
+Food,17,6,4,4,None,,17,6
+Other,13,5,3,3,Other,,13,5
+Clothing,9,3,3,3,None,,9,3
+Food,29,9,5,5,Environment,,29,9
+Activity,108,52,4,4,Recommendations,,108,52
+Places to go,39,17,4,4,Friends/Family,,39,17
+Food,13,4,3,3,None,,13,4
+Other,11,4,2,2,Social Pressure,,11,4
+Clothing,8,3,3,3,None,,8,3
+Food,27,8,4,4,None,,27,8
+Activity,112,54,4,4,Environment,,112,54
+Places to go,43,21,4,4,Other,,43,21
+Food,15,5,3,3,None,,15,5
+Other,9,3,2,2,Social Pressure,,9,3
+Clothing,6,3,3,3,None,,6,3
+Food,31,10,5,5,None,,31,10
+Activity,122,59,4,4,Environment,,122,59
+Places to go,47,23,4,4,Friends/Family,,47,23
+Food,23,7,4,4,None,,23,7
+Other,19,8,3,3,Other,,19,8
+Clothing,10,4,4,4,None,,10,4
+Food,25,8,4,4,None,,25,8
+Activity,132,63,4,4,Environment,,132,63
+Places to go,49,24,4,4,Other,,49,24
+Food,17,6,4,4,None,,17,6
+Other,14,6,3,3,Other,,14,6
+Clothing,9,3,3,3,None,,9,3
+Food,29,9,5,5,Environment,,29,9
+Activity,138,67,4,4,Environment,,138,67
+Places to go,51,25,4,4,Friends/Family,,51,25
+Food,15 minutes,5 min,4,4,None,,15,5
+Other,20 min,8 min,3,3,Other,,20,8
+Clothing,5 min,2 min,3,3,None,,5,2
+Food,25 minutes,10 minutes,5,5,Environment,,25,10
+Activity,45 minutes,20 minutes,3,3,Environment,,45,20
+Places to go,30 minutes,15 minutes,4,4,Friends/Family,,30,15
+Food,10 min,3 min,3,3,None,,10,3
+Other,8 minutes,3 minutes,2,2,Social Pressure,,8,3
+Food,35 minutes,12 minutes,5,5,None,,35,12
+Study Spots,12 minutes,4 minutes,4,4,None,,12,4
+Clothing,10 minutes,4 minutes,3,3,Environment,,10,4
+Food,20 mins,7 mins,4,4,None,,20,7
+Activity,50 minutes,25 minutes,4,4,Recommendations,,50,25
+Places to go,25 minutes,10 minutes,4,4,Friends/Family,,25,10
+Food,18 minutes,6 minutes,4,4,None,,18,6
+Other,15 minutes,6 minutes,3,3,Other,,15,6
+Clothing,6 minutes,2 minutes,2,2,None,,6,2
+Food,30 minutes,12 minutes,5,5,Environment,,30,12
+Activity,55 minutes,28 minutes,4,4,Environment,,55,28
+Places to go,22 minutes,10 minutes,4,4,Other,,22,10
+Food,12 minutes,4 minutes,3,3,None,,12,4
+Other,10 minutes,4 minutes,2,2,Social Pressure,,10,4
+Clothing,5 minutes,2 minutes,2,2,None,,5,2
+Food,28 minutes,9 minutes,5,5,None,,28,9
+Activity,60 minutes,30 minutes,4,4,Environment,,60,30
+Places to go,35 minutes,15 minutes,4,4,Friends/Family,,35,15
+Food,16 minutes,5 minutes,4,4,None,,16,5
+Other,18 minutes,7 minutes,3,3,Other,,18,7
+Clothing,8 minutes,3 minutes,3,3,None,,8,3
+Food,22 minutes,8 minutes,4,4,None,,22,8
+Activity,40 minutes,20 minutes,3,3,Environment,,40,20
+Places to go,30 minutes,12 minutes,4,4,Friends/Family,,30,12
+Food,14 minutes,5 minutes,3,3,None,,14,5
+Other,12 minutes,5 minutes,3,3,Other,,12,5
+Clothing,7 minutes,3 minutes,3,3,None,,7,3
+Food,26 minutes,9 minutes,5,5,Environment,,26,9
+Activity,48 minutes,22 minutes,4,4,Recommendations,,48,22
+Places to go,20 minutes,8 minutes,3,3,Other,,20,8
+Food,10 minutes,4 minutes,3,3,None,,10,4
+Other,6 minutes,2 minutes,2,2,Social Pressure,,6,2
+Clothing,5 minutes,2 minutes,2,2,None,,5,2
+Food,32 minutes,10 minutes,5,5,None,,32,10
+Activity,52 minutes,25 minutes,4,4,Environment,,52,25
+Places to go,28 minutes,12 minutes,4,4,Friends/Family,,28,12
+Food,18 minutes,6 minutes,4,4,None,,18,6
+Other,14 minutes,6 minutes,3,3,Other,,14,6
+Clothing,9 minutes,4 minutes,4,4,None,,9,4
+Food,24 minutes,8 minutes,4,4,None,,24,8
+Activity,37 minutes,18 minutes,3,3,Environment,,37,18
+Places to go,33 minutes,14 minutes,4,4,Other,,33,14
+Food,16 minutes,5 minutes,3,3,None,,16,5
+Other,11 minutes,4 minutes,2,2,Social Pressure,,11,4
+Clothing,6 minutes,3 minutes,3,3,None,,6,3
+Food,30 minutes,10 minutes,5,5,None,,30,10
+Activity,45 minutes,22 minutes,4,4,Environment,,45,22
+Places to go,40 minutes,18 minutes,4,4,Friends/Family,,40,18
+Food,20 minutes,7 minutes,4,4,None,,20,7
+Other,17 minutes,7 minutes,3,3,Other,,17,7
+Clothing,8 minutes,3 minutes,3,3,None,,8,3
+Food,25 minutes,9 minutes,5,5,Environment,,25,9
+Activity,50 minutes,24 minutes,4,4,Environment,,50,24
+Places to go,42 minutes,20 minutes,4,4,Other,,42,20
+Food,15,5,4,4,None,,15,5
+Other,20,8,3,3,Other,,20,8
+Clothing,5,2,3,3,None,,5,2
+Food,25,10,5,5,Environment,,25,10
+Activity,45,20,3,3,Environment,,45,20
+Places to go,30,15,4,4,Friends/Family,,30,15
+Food,10,3,3,3,None,,10,3
+Other,8,3,2,2,Social Pressure,,8,3
+Food,35,12,5,5,None,,35,12
+Study Spots,12,4,4,4,None,,12,4
+Clothing,10,4,3,3,Environment,,10,4
+Food,20,7,4,4,None,,20,7
+Activity,50,25,4,4,Recommendations,,50,25
+Places to go,25,10,4,4,Friends/Family,,25,10
+Food,18,6,4,4,None,,18,6
+Other,15,6,3,3,Other,,15,6
+Clothing,6,2,2,2,None,,6,2
+Food,30,12,5,5,Environment,,30,12
+Activity,55,28,4,4,Environment,,55,28
+Places to go,22,10,4,4,Other,,22,10
+Food,12,4,3,3,None,,12,4
+Other,10,4,2,2,Social Pressure,,10,4
+Clothing,5,2,2,2,None,,5,2
+Food,28,9,5,5,None,,28,9
+Activity,60,30,4,4,Environment,,60,30
+Places to go,35,15,4,4,Friends/Family,,35,15
+Food,16,5,4,4,None,,16,5
+Other,18,7,3,3,Other,,18,7
+Clothing,8,3,3,3,None,,8,3
+Food,22,8,4,4,None,,22,8
+Activity,40,20,3,3,Environment,,40,20
+Places to go,30,12,4,4,Friends/Family,,30,12
+Food,14,5,3,3,None,,14,5
+Other,12,5,3,3,Other,,12,5
+Clothing,7,3,3,3,None,,7,3
+Food,26,9,5,5,Environment,,26,9
+Activity,48,22,4,4,Recommendations,,48,22
+Places to go,20,8,3,3,Other,,20,8
+Food,10,4,3,3,None,,10,4
+Other,6,2,2,2,Social Pressure,,6,2
+Clothing,5,2,2,2,None,,5,2
+Food,32,10,5,5,None,,32,10
+Activity,52,25,4,4,Environment,,52,25
+Places to go,28,12,4,4,Friends/Family,,28,12
+Food,18,6,4,4,None,,18,6
+Other,14,6,3,3,Other,,14,6
+Clothing,9,4,4,4,None,,9,4
+Food,24,8,4,4,None,,24,8
+Activity,37,18,3,3,Environment,,37,18
+Places to go,33,14,4,4,Other,,33,14
+Food,16,5,3,3,None,,16,5
+Other,11,4,2,2,Social Pressure,,11,4
+Clothing,6,3,3,3,None,,6,3
+Food,30,10,5,5,None,,30,10
+Activity,45,22,4,4,Environment,,45,22
+Places to go,40,18,4,4,Friends/Family,,40,18
+Food,20,7,4,4,None,,20,7
+Other,17,7,3,3,Other,,17,7
+Clothing,8,3,3,3,None,,8,3
+Food,25,9,5,5,Environment,,25,9
+Activity,50,24,4,4,Environment,,50,24
+Places to go,42,20,4,4,Other,,42,20

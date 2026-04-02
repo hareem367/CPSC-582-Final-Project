@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How We Decide — CPSC 582</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <div id="header">
+        <h1>How We Decide</h1>
+        <p>A look at 540 everyday student decisions — what categories they fall into, what influences them, and how long they take.</p>
+    </div>
+
+    <div id="main-layout">
+
+        <!-- bubble chart -->
+        <div id="chart-panel">
+            <div id="chart-header">
+                <span id="breadcrumb">All Decisions</span>
+                <button id="backBtn" onclick="zoomBack()">← Back</button>
+            </div>
+            <div id="level-label">Showing: Decision Categories</div>
+            <svg id="bubble-svg"></svg>
+            <div id="legend">
+                Bubble size = number of decisions &nbsp;·&nbsp; Click to drill down
+            </div>
+        </div>
+
+        <!-- bar charts -->
+        <div id="story-panel">
+
+            <div class="story-section">
+                <p>Click any bubble to drill down. Click a category to filter the charts on the right.</p>
+
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-num">540</span>
+                        <span class="stat-lbl">total decisions</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">6</span>
+                        <span class="stat-lbl">categories</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">173</span>
+                        <span class="stat-lbl">most: food</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">3.7</span>
+                        <span class="stat-lbl">avg satisfaction</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">5</span>
+                        <span class="stat-lbl">influence types</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">1.96</span>
+                        <span class="stat-lbl">lowest: social pressure</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-section">
+                <p>Decisions made under <strong>Social Pressure</strong> had an average satisfaction of just 1.96/5. <strong>Friends & Family</strong> led to the highest at 4.17/5.</p>
+                <div id="bar-chart-title" class="chart-title">Influence vs Satisfaction — All Categories</div>
+                <svg id="bar-svg"></svg>
+            </div>
+
+            <div class="story-section">
+                <p>Decisions made in <strong>10–15 minutes</strong> had the highest average satisfaction (4.18/5). Very quick and very long decisions both scored around 3.1/5.</p>
+                <div id="time-chart-title" class="chart-title">Time Taken vs Satisfaction — All Categories</div>
+                <svg id="time-svg"></svg>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
