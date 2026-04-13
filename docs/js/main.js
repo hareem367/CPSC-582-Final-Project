@@ -1,3 +1,4 @@
+//colors setup
 const CAT_COLORS = {
     "Food":         "#f4917e",
     "Activity":     "#7ec8e3",
@@ -28,6 +29,7 @@ const LEVEL_LABELS = [
     "Showing: Confidence Level",
     "Showing: Result Satisfaction"
 ];
+
 
 function avg(arr) {
     return arr.length ? arr.reduce((s, v) => s + v, 0) / arr.length : 0;
@@ -61,7 +63,7 @@ function getOrCreate(map, key, initial) {
     return map[key];
 }
 
-//hierarchy building
+
 function buildHierarchy(rows) {
     const root   = { name: "Decisions", children: [] };
     const catMap = {};
@@ -125,14 +127,13 @@ function buildHierarchy(rows) {
     return root;
 }
 
-
-// bubble chart
-
+// creating bubble chart
 let DATA         = null;
 let currentNode  = null;
 let history      = [];
 let currentLevel = 0;
-let activeCategory = null;   // tracks which category is selected (for bar chart filtering)
+let activeCategory = null;   // set when user drills into a category bubble
+let activeInfLabel = null;   // set when user clicks an influence bar
 
 const bubbleSvg = d3.select("#bubble-svg");
 const tooltip   = d3.select("body").append("div").attr("class", "tooltip");
@@ -143,7 +144,6 @@ function draw(node, parentColor) {
     const h  = el.clientHeight;
 
     bubbleSvg.selectAll("*").remove();
-
     document.getElementById("level-label").textContent = LEVEL_LABELS[currentLevel] || "";
 
     const children = (node.children || []).map(d => ({ ...d, _size: d.value || d.count || 1 }));
@@ -170,7 +170,6 @@ function draw(node, parentColor) {
     const groups = g.selectAll("g").data(nodes).join("g")
         .attr("transform", d => `translate(${d.x},${d.y})`);
 
-    // Circle
     groups.append("circle")
         .attr("r", 0)
         .attr("fill",         d => getColor(d))
@@ -179,12 +178,7 @@ function draw(node, parentColor) {
         .attr("stroke-width", 1.5)
         .style("cursor", "pointer")
         .on("click", (event, d) => {
-            // at level 0, clicking a category updates the bar charts
-            if (currentLevel === 0) {
-                activeCategory = d.data.name;
-                const filtered = window._rows.filter(r => r["Category"] === activeCategory);
-                redrawBarCharts(filtered, activeCategory);
-            }
+            // FIX: clicking only drills down — bar chart filtering is separate (via bar clicks only)
             zoomInto(d.data);
         })
         .on("mousemove",  (event, d) => showTooltip(event, d.data))
@@ -192,7 +186,6 @@ function draw(node, parentColor) {
         .transition().duration(500)
         .attr("r", d => d.r);
 
-    // name label
     groups.append("text")
         .attr("text-anchor", "middle")
         .attr("dy", d => d.r > 28 ? "-0.2em" : "0.35em")
@@ -205,7 +198,6 @@ function draw(node, parentColor) {
         .transition().delay(300).duration(300)
         .style("opacity", 1);
 
-    // count label
     groups.append("text")
         .attr("text-anchor", "middle")
         .attr("dy", d => d.r > 28 ? "1.1em" : "1.5em")
@@ -226,9 +218,19 @@ function zoomInto(node) {
     currentLevel++;
 
     let parentColor;
-    if (currentLevel === 1)      parentColor = CAT_COLORS[node.name] || "#bbb";
-    else if (currentLevel === 2) parentColor = INF_COLORS[node.name] || "#c49ee0";
-    else                         parentColor = CAT_COLORS[history[0]?.node?.name] || "#c49ee0";
+    if (currentLevel === 1) {
+        parentColor = CAT_COLORS[node.name] || "#bbb";
+  //drilling into a category updates both bar charts
+        activeCategory = node.name;
+        activeInfLabel = null;
+        const filtered = window._rows.filter(r => r["Category"] === activeCategory);
+        redrawBarCharts(filtered, activeCategory);
+        showInteractionNotice(`Both charts now showing ${activeCategory} decisions only`);
+    } else if (currentLevel === 2) {
+        parentColor = INF_COLORS[node.name] || "#c49ee0";
+    } else {
+        parentColor = CAT_COLORS[history[0]?.node?.name] || "#c49ee0";
+    }
 
     draw(currentNode, parentColor);
     updateBreadcrumb();
@@ -241,9 +243,10 @@ function zoomBack() {
     currentNode  = prev.node;
     currentLevel = prev.level;
 
-    // if we go back to level 0, reset bar charts to full data
     if (currentLevel === 0) {
         activeCategory = null;
+        activeInfLabel = null;
+        resetBubbleChart();
         redrawBarCharts(window._rows, null);
     }
 
@@ -265,8 +268,8 @@ function showTooltip(event, d) {
     const conf  = d.avg_confidence   ? d.avg_confidence.toFixed(2)   : null;
     let html = `<strong>${d.name}</strong>`;
     html += `<div class="t-row"><span>Decisions</span><span class="t-val">${count}</span></div>`;
-    if (sat !== "—") html += `<div class="t-row"><span>Satisfaction</span><span class="t-val">${sat}/5</span></div>`;
-    if (conf)        html += `<div class="t-row"><span>Confidence</span><span class="t-val">${conf}/5</span></div>`;
+    if (sat !== "—") html += `<div class="t-row"><span>Avg Satisfaction</span><span class="t-val">${sat}/5</span></div>`;
+    if (conf)        html += `<div class="t-row"><span>Avg Confidence</span><span class="t-val">${conf}/5</span></div>`;
     if (d.children)  html += `<div class="t-row" style="color:#9b7fd4;font-size:0.75rem;margin-top:4px;">Click to drill down →</div>`;
     tooltip.html(html)
         .style("left", (event.clientX + 14) + "px")
@@ -274,10 +277,17 @@ function showTooltip(event, d) {
         .classed("visible", true);
 }
 
-
-// activeFilter tracks which bar is clicked to filter the bubble chart
+// first stacked bar chart
 let activeInfFilter  = null;
 let activeTimeFilter = null;
+
+const SAT_COLORS = {
+    1: "#e08090",
+    2: "#e8a870",
+    3: "#e8d870",
+    4: "#80c890",
+    5: "#60d8b8"
+};
 
 function drawBarChart(rows, categoryLabel) {
     d3.select("#bar-svg").selectAll("*").remove();
@@ -285,32 +295,49 @@ function drawBarChart(rows, categoryLabel) {
     const el = document.getElementById("bar-svg");
     if (!el) return;
     const W = el.clientWidth || 400;
-    const H = 280;
-    const m = { top: 20, right: 15, bottom: 65, left: 45 };
+    const H = 320;
+    const m = { top: 30, right: 90, bottom: 70, left: 45 };
     const w = W - m.left - m.right;
     const h = H - m.top  - m.bottom;
 
-    // Update chart title to reflect filtering
     const title = categoryLabel
         ? `Influence vs Satisfaction — ${categoryLabel} only`
         : "Influence vs Satisfaction — All Categories";
     document.getElementById("bar-chart-title").textContent = title;
 
+    // count decisions at each satisfaction level per influence
     const groups = {};
     rows.forEach(r => {
         const inf = r["External Influences"] || "No Influence";
-        if (!groups[inf]) groups[inf] = [];
-        groups[inf].push(+r["Result Satisfaction"]);
+        const sat = +r["Result Satisfaction"];
+        if (!groups[inf]) groups[inf] = { 1:0, 2:0, 3:0, 4:0, 5:0, total:0 };
+        groups[inf][sat] = (groups[inf][sat] || 0) + 1;
+        groups[inf].total++;
     });
 
-    const data = Object.entries(groups)
-        .map(([name, vals]) => ({ name, avg: +avg(vals).toFixed(2), count: vals.length }))
-        .sort((a, b) => a.avg - b.avg);
+    const satLevels = [1, 2, 3, 4, 5];
+
+    // sort by avg satisfaction ascending
+    const data = Object.entries(groups).map(([name, counts]) => {
+        const total = counts.total;
+        const avgSat = satLevels.reduce((s, v) => s + v * (counts[v] || 0), 0) / total;
+        return { name, counts, total, avgSat: +avgSat.toFixed(2) };
+    }).sort((a, b) => a.avgSat - b.avgSat);
+
+    // stack the data
+    const stackData = data.map(d => {
+        const obj = { name: d.name, total: d.total, avgSat: d.avgSat };
+        satLevels.forEach(s => obj[s] = d.counts[s] || 0);
+        return obj;
+    });
+
+    const stack = d3.stack().keys(satLevels)(stackData);
 
     const svg = d3.select("#bar-svg").attr("viewBox", `0 0 ${W} ${H}`);
     const g   = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
-    const x   = d3.scaleBand().domain(data.map(d => d.name)).range([0, w]).padding(0.3);
-    const y   = d3.scaleLinear().domain([0, 5]).range([h, 0]);
+
+    const x = d3.scaleBand().domain(data.map(d => d.name)).range([0, w]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, d3.max(data, d => d.total)]).range([h, 0]).nice();
 
     // gridlines
     g.append("g")
@@ -318,46 +345,69 @@ function drawBarChart(rows, categoryLabel) {
         .call(g => g.select(".domain").remove())
         .selectAll("line").attr("stroke", "#eee");
 
-    // bars
-    g.selectAll("rect").data(data).join("rect")
-        .attr("x",            d => x(d.name))
-        .attr("width",        x.bandwidth())
-        .attr("y",            h)
-        .attr("height",       0)
-        .attr("rx",           4)
-        .attr("fill",         d => INF_COLORS[d.name] || "#bbb")
-        .attr("fill-opacity", d => activeInfFilter && activeInfFilter !== d.name ? 0.2 : 0.6)
-        .attr("stroke",       d => INF_COLORS[d.name] || "#bbb")
-        .style("cursor", "pointer")
-        .on("click", function(event, d) {
-            if (activeInfFilter === d.name) {
-                // clicking same bar again resets filter
-                activeInfFilter = null;
-                resetBubbleChart();
-            } else {
-                activeInfFilter = d.name;
-                filterBubbleByInfluence(d.name);
-            }
-            // redraw bars to update opacity
-            drawBarChart(rows, categoryLabel);
-        })
-        .on("mouseover", function(event, d) { showSmallTooltip(event, d); })
-        .on("mousemove",  showSmallTooltip)
-        .on("mouseout",  () => smallTooltip.classed("visible", false))
-        .transition().duration(600).delay((d, i) => i * 80)
-        .attr("y",      d => y(d.avg))
-        .attr("height", d => h - y(d.avg));
+    // stacked bars
+    stack.forEach(layer => {
+        const satVal = +layer.key;
+        g.selectAll(`.layer-${satVal}`)
+            .data(layer)
+            .join("rect")
+            .attr("class", `layer-${satVal}`)
+            .attr("x",      d => x(d.data.name))
+            .attr("width",  x.bandwidth())
+            .attr("y",      d => y(d[1]))
+            .attr("height", d => Math.max(0, y(d[0]) - y(d[1])))
+            .attr("fill",   SAT_COLORS[satVal])
+            .attr("opacity", d => activeInfFilter && activeInfFilter !== d.data.name ? 0.1 : 0.85)
+            .attr("stroke", "white")
+            .attr("stroke-width", 0.5)
+            .style("cursor", "pointer")
+            .on("click", function(event, d) {
+                if (activeInfFilter === d.data.name) {
+                    // deselect: reset both
+                    activeInfFilter = null;
+                    activeInfLabel  = null;
+                    resetBubbleChart();
 
-    // value labels
-    g.selectAll(".val-label").data(data).join("text")
+                    const baseRows = activeCategory
+                        ? window._rows.filter(r => r["Category"] === activeCategory)
+                        : window._rows;
+                    drawTimeChart(baseRows, activeCategory);
+                    showInteractionNotice("Filter cleared");
+                } else {
+                    // clicking influence bar updates time chart
+                    activeInfFilter = d.data.name;
+                    activeInfLabel  = d.data.name;
+                    filterBubbleByInfluence(d.data.name);
+                    const filteredRows = (activeCategory
+                        ? window._rows.filter(r => r["Category"] === activeCategory)
+                        : window._rows
+                    ).filter(r => (r["External Influences"] || "No Influence") === d.data.name);
+                    drawTimeChart(filteredRows, activeCategory ? `${activeCategory} · ${d.data.name}` : d.data.name);
+                    showInteractionNotice(`Time chart updated for "${d.data.name}" decisions`);
+                }
+                drawBarChart(rows, categoryLabel);
+            })
+            .on("mouseover", function(event, d) {
+                showStackTooltip(event, d.data.name, satVal, d.data[satVal], d.data.total, d.data.avgSat);
+            })
+            .on("mousemove", function(event, d) {
+                showStackTooltip(event, d.data.name, satVal, d.data[satVal], d.data.total, d.data.avgSat);
+            })
+            .on("mouseout",  () => smallTooltip.classed("visible", false));
+    });
+
+    // avg satisfaction label on top of each bar
+    g.selectAll(".avg-label").data(data).join("text")
         .attr("x", d => x(d.name) + x.bandwidth() / 2)
-        .attr("y", d => y(d.avg) - 4)
+        .attr("y", d => y(d.total) - 4)
         .attr("text-anchor", "middle")
-        .style("font-size", "11px").style("font-family", "Georgia, serif")
-        .style("fill", "#3a3050").style("opacity", 0)
-        .text(d => d.avg)
-        .transition().duration(600).delay((d, i) => i * 80 + 300)
-        .style("opacity", 1);
+        .style("font-size", "10px").style("font-family", "Georgia, serif")
+        .style("fill", "#555").style("font-weight", "bold")
+        .text(d => "avg " + d.avgSat);
+
+    // click hint
+    g.append("text").attr("x", w).attr("y", -12).attr("text-anchor", "end")
+        .style("font-size", "9px").style("fill", "#aaa").style("font-family", "Georgia, serif")
 
     // x axis
     g.append("g").attr("transform", `translate(0,${h})`)
@@ -381,16 +431,35 @@ function drawBarChart(rows, categoryLabel) {
         .selectAll("text")
         .style("font-size", "10px").style("font-family", "Georgia, serif").style("fill", "#555");
 
+    // y axis label
+    g.append("text").attr("transform", "rotate(-90)").attr("x", -h/2).attr("y", -32)
+        .attr("text-anchor", "middle")
+        .style("font-size", "10px").style("font-family", "Georgia, serif").style("fill", "#888")
+        .text("Number of Decisions");
+
+    // legend on the right
+    const legendX = w + 10;
+    satLevels.slice().reverse().forEach((s, i) => {
+        g.append("rect")
+            .attr("x", legendX).attr("y", i * 18)
+            .attr("width", 12).attr("height", 12)
+            .attr("fill", SAT_COLORS[s]).attr("rx", 2);
+        g.append("text")
+            .attr("x", legendX + 16).attr("y", i * 18 + 10)
+            .style("font-size", "10px").style("font-family", "Georgia, serif").style("fill", "#555")
+            .text("Sat " + s);
+    });
 }
 
+// second stacked bar
 function drawTimeChart(rows, categoryLabel) {
     d3.select("#time-svg").selectAll("*").remove();
 
     const el = document.getElementById("time-svg");
     if (!el) return;
     const W = el.clientWidth || 400;
-    const H = 280;
-    const m = { top: 20, right: 15, bottom: 50, left: 45 };
+    const H = 320;
+    const m = { top: 30, right: 90, bottom: 50, left: 45 };
     const w = W - m.left - m.right;
     const h = H - m.top  - m.bottom;
 
@@ -401,20 +470,37 @@ function drawTimeChart(rows, categoryLabel) {
 
     const BIN_ORDER = ["0-5 min","5-10 min","10-15 min","15-30 min","30-60 min","60+ min"];
     const groups = {};
-    BIN_ORDER.forEach(b => groups[b] = []);
+    BIN_ORDER.forEach(b => groups[b] = { 1:0, 2:0, 3:0, 4:0, 5:0, total:0 });
     rows.forEach(r => {
         const bin = timeBin(r["Cleaned time taken"]);
-        if (groups[bin]) groups[bin].push(+r["Result Satisfaction"]);
+        const sat = +r["Result Satisfaction"];
+        if (groups[bin]) {
+            groups[bin][sat] = (groups[bin][sat] || 0) + 1;
+            groups[bin].total++;
+        }
     });
 
-    const data = BIN_ORDER
-        .filter(b => groups[b].length > 0)
-        .map(b => ({ name: b, avg: +avg(groups[b]).toFixed(2), count: groups[b].length }));
+    const satLevels = [1, 2, 3, 4, 5];
+
+    const data = BIN_ORDER.filter(b => groups[b].total > 0).map(b => {
+        const counts = groups[b];
+        const avgSat = satLevels.reduce((s, v) => s + v * (counts[v] || 0), 0) / counts.total;
+        return { name: b, counts, total: counts.total, avgSat: +avgSat.toFixed(2) };
+    });
+
+    const stackData = data.map(d => {
+        const obj = { name: d.name, total: d.total, avgSat: d.avgSat };
+        satLevels.forEach(s => obj[s] = d.counts[s] || 0);
+        return obj;
+    });
+
+    const stack = d3.stack().keys(satLevels)(stackData);
 
     const svg = d3.select("#time-svg").attr("viewBox", `0 0 ${W} ${H}`);
     const g   = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
-    const x   = d3.scaleBand().domain(data.map(d => d.name)).range([0, w]).padding(0.3);
-    const y   = d3.scaleLinear().domain([0, 5]).range([h, 0]);
+
+    const x = d3.scaleBand().domain(data.map(d => d.name)).range([0, w]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, d3.max(data, d => d.total)]).range([h, 0]).nice();
 
     // gridlines
     g.append("g")
@@ -422,54 +508,61 @@ function drawTimeChart(rows, categoryLabel) {
         .call(g => g.select(".domain").remove())
         .selectAll("line").attr("stroke", "#eee");
 
-    // bars
-    g.selectAll("rect").data(data).join("rect")
-        .attr("x",            d => x(d.name))
-        .attr("width",        x.bandwidth())
-        .attr("y",            h)
-        .attr("height",       0)
-        .attr("rx",           4)
-        .attr("fill",         d => satColor(d.avg))
-        .attr("fill-opacity", d => activeTimeFilter && activeTimeFilter !== d.name ? 0.2 : 0.6)
-        .attr("stroke",       d => satColor(d.avg))
-        .style("cursor", "pointer")
-        .on("click", function(event, d) {
-            if (activeTimeFilter === d.name) {
-                activeTimeFilter = null;
-                resetBubbleChart();
-            } else {
-                activeTimeFilter = d.name;
-                filterBubbleByTime(d.name);
-            }
-            drawTimeChart(rows, categoryLabel);
-        })
-        .on("mouseover", function(event, d) { showSmallTooltip(event, d); })
-        .on("mousemove",  showSmallTooltip)
-        .on("mouseout",  () => smallTooltip.classed("visible", false))
-        .transition().duration(600).delay((d, i) => i * 80)
-        .attr("y",      d => y(d.avg))
-        .attr("height", d => h - y(d.avg));
+    // stacked bars
+    stack.forEach(layer => {
+        const satVal = +layer.key;
+        g.selectAll(`.layer-t-${satVal}`)
+            .data(layer)
+            .join("rect")
+            .attr("class", `layer-t-${satVal}`)
+            .attr("x",      d => x(d.data.name))
+            .attr("width",  x.bandwidth())
+            .attr("y",      d => y(d[1]))
+            .attr("height", d => Math.max(0, y(d[0]) - y(d[1])))
+            .attr("fill",   SAT_COLORS[satVal])
+            .attr("opacity", d => activeTimeFilter && activeTimeFilter !== d.data.name ? 0.1 : 0.85)
+            .attr("stroke", "white")
+            .attr("stroke-width", 0.5)
+            .style("cursor", "pointer")
+            .on("click", function(event, d) {
+                if (activeTimeFilter === d.data.name) {
+                    activeTimeFilter = null;
+                    resetBubbleChart();
+                } else {
+                    activeTimeFilter = d.data.name;
+                    filterBubbleByTime(d.data.name);
+                }
+                drawTimeChart(rows, categoryLabel);
+            })
+            .on("mouseover", function(event, d) {
+                showStackTooltip(event, d.data.name, satVal, d.data[satVal], d.data.total, d.data.avgSat);
+            })
+            .on("mousemove", function(event, d) {
+                showStackTooltip(event, d.data.name, satVal, d.data[satVal], d.data.total, d.data.avgSat);
+            })
+            .on("mouseout",  () => smallTooltip.classed("visible", false));
+    });
 
-    // value labels
-    g.selectAll(".val-label").data(data).join("text")
+    // avg labels
+    g.selectAll(".avg-label").data(data).join("text")
         .attr("x", d => x(d.name) + x.bandwidth() / 2)
-        .attr("y", d => y(d.avg) - 4)
+        .attr("y", d => y(d.total) - 4)
         .attr("text-anchor", "middle")
-        .style("font-size", "11px").style("font-family", "Georgia, serif")
-        .style("fill", "#3a3050").style("opacity", 0)
-        .text(d => d.avg)
-        .transition().duration(600).delay((d, i) => i * 80 + 300)
-        .style("opacity", 1);
+        .style("font-size", "10px").style("font-family", "Georgia, serif")
+        .style("fill", "#555").style("font-weight", "bold")
+        .text(d => "avg " + d.avgSat);
 
+    // n= labels
     g.selectAll(".n-label").data(data).join("text")
         .attr("x", d => x(d.name) + x.bandwidth() / 2)
-        .attr("y", d => y(d.avg) + 14)
+        .attr("y", h + 28)
         .attr("text-anchor", "middle")
-        .style("font-size", "9px").style("font-family", "Georgia, serif")
-        .style("fill", "#888").style("opacity", 0)
-        .text(d => `n=${d.count}`)
-        .transition().duration(600).delay((d, i) => i * 80 + 400)
-        .style("opacity", 1);
+        .style("font-size", "9px").style("font-family", "Georgia, serif").style("fill", "#aaa")
+        .text(d => `n=${d.total}`);
+
+    // click hint
+    g.append("text").attr("x", w).attr("y", -12).attr("text-anchor", "end")
+        .style("font-size", "9px").style("fill", "#aaa").style("font-family", "Georgia, serif")
 
     // axes
     g.append("g").attr("transform", `translate(0,${h})`)
@@ -483,6 +576,24 @@ function drawTimeChart(rows, categoryLabel) {
         .call(g => g.select(".domain").attr("stroke", "#ccc"))
         .selectAll("text")
         .style("font-size", "10px").style("font-family", "Georgia, serif").style("fill", "#555");
+
+    g.append("text").attr("transform", "rotate(-90)").attr("x", -h/2).attr("y", -32)
+        .attr("text-anchor", "middle")
+        .style("font-size", "10px").style("font-family", "Georgia, serif").style("fill", "#888")
+        .text("Number of Decisions");
+
+    // legend on the right
+    const legendX = w + 10;
+    [5,4,3,2,1].forEach((s, i) => {
+        g.append("rect")
+            .attr("x", legendX).attr("y", i * 18)
+            .attr("width", 12).attr("height", 12)
+            .attr("fill", SAT_COLORS[s]).attr("rx", 2);
+        g.append("text")
+            .attr("x", legendX + 16).attr("y", i * 18 + 10)
+            .style("font-size", "10px").style("font-family", "Georgia, serif").style("fill", "#555")
+            .text("Sat " + s);
+    });
 }
 
 function redrawBarCharts(rows, categoryLabel) {
@@ -491,26 +602,25 @@ function redrawBarCharts(rows, categoryLabel) {
     drawBarChart(rows, categoryLabel);
     drawTimeChart(rows, categoryLabel);
 }
-//filtering by influence
+
 function filterBubbleByInfluence(infName) {
-    if (currentLevel !== 0) return;  // only filter at top level
+    if (currentLevel !== 0) return;
     bubbleSvg.selectAll("g circle")
         .attr("fill-opacity", function(d) {
             if (!d || !d.data) return 0.4;
-            // check if this category has any rows with this influence
-            const catRows = window._rows.filter(r =>
+            const has = window._rows.some(r =>
                 r["Category"] === d.data.name &&
                 (r["External Influences"] || "No Influence") === infName
             );
-            return catRows.length > 0 ? 0.7 : 0.1;
+            return has ? 0.75 : 0.08;
         })
         .attr("stroke-opacity", function(d) {
             if (!d || !d.data) return 1;
-            const catRows = window._rows.filter(r =>
+            const has = window._rows.some(r =>
                 r["Category"] === d.data.name &&
                 (r["External Influences"] || "No Influence") === infName
             );
-            return catRows.length > 0 ? 1 : 0.2;
+            return has ? 1 : 0.15;
         });
 }
 
@@ -519,19 +629,19 @@ function filterBubbleByTime(timeBinName) {
     bubbleSvg.selectAll("g circle")
         .attr("fill-opacity", function(d) {
             if (!d || !d.data) return 0.4;
-            const catRows = window._rows.filter(r =>
+            const has = window._rows.some(r =>
                 r["Category"] === d.data.name &&
                 timeBin(r["Cleaned time taken"]) === timeBinName
             );
-            return catRows.length > 0 ? 0.7 : 0.1;
+            return has ? 0.75 : 0.08;
         })
         .attr("stroke-opacity", function(d) {
             if (!d || !d.data) return 1;
-            const catRows = window._rows.filter(r =>
+            const has = window._rows.some(r =>
                 r["Category"] === d.data.name &&
                 timeBin(r["Cleaned time taken"]) === timeBinName
             );
-            return catRows.length > 0 ? 1 : 0.2;
+            return has ? 1 : 0.15;
         });
 }
 
@@ -541,8 +651,34 @@ function resetBubbleChart() {
         .attr("stroke-opacity", 1);
 }
 
-//tooltip for bar charts
+let noticeTimeout = null;
+function showInteractionNotice(msg) {
+    let notice = document.getElementById("interaction-notice");
+    if (!notice) {
+        notice = document.createElement("div");
+        notice.id = "interaction-notice";
+        document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.classList.add("visible");
+    if (noticeTimeout) clearTimeout(noticeTimeout);
+    noticeTimeout = setTimeout(() => notice.classList.remove("visible"), 3000);
+}
+
 const smallTooltip = d3.select("body").append("div").attr("class", "tooltip");
+
+function showStackTooltip(event, groupName, satVal, count, total, avgSat) {
+    const pct = total > 0 ? Math.round(count / total * 100) : 0;
+    smallTooltip.html(`
+        <strong>${groupName}</strong>
+        <div class="t-row"><span>Satisfaction ${satVal}</span><span class="t-val">${count} decisions</span></div>
+        <div class="t-row"><span>Share</span><span class="t-val">${pct}% of group</span></div>
+        <div class="t-row"><span>Group avg</span><span class="t-val">${avgSat}/5</span></div>
+    `)
+    .style("left", (event.clientX + 14) + "px")
+    .style("top",  (event.clientY - 20) + "px")
+    .classed("visible", true);
+}
 
 function showSmallTooltip(event, d) {
     smallTooltip.html(`
