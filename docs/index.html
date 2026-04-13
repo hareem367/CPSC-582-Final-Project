@@ -9,75 +9,136 @@
 </head>
 <body>
 
-    <div id="header">
-        <h1>How We Decide</h1>
-        <p>A look at 540 everyday student decisions — what categories they fall into, what influences them, and how long they take.</p>
+<!-- ── TITLE PAGE ──────────────────────────────── -->
+<section id="title-page">
+    <div id="title-content">
+        <p id="title-eyebrow">CPSC 582 · Student Decision Study</p>
+        <h1 id="title-main">How We<br><em>Decide</em></h1>
+        <p id="title-sub">540 everyday decisions recorded by university students.<br>What patterns do we find?</p>
+        <div id="scroll-hint">
+            <span>scroll to explore</span>
+            <div id="scroll-arrow"></div>
+        </div>
     </div>
+</section>
 
-    <div id="main-layout">
+<!-- ── INTRO / CONTEXT ────────────────────────── -->
+<section id="intro-section">
+    <div id="intro-content">
+        <h2>About This Study</h2>
+        <p>This visualization explores <strong>540 everyday decisions</strong> recorded by university students at the University of Calgary. Each participant logged conscious decisions they made throughout their daily lives — things like what to eat, what to wear, where to go, and what activities to do.</p>
+        <p>For each decision, they recorded:</p>
+        <ul>
+            <li><strong>Category</strong> — the type of decision (Food, Clothing, Activity, Places to go, Study Spots, Other)</li>
+            <li><strong>Time Pressure</strong> — how much time they had to decide (in minutes)</li>
+            <li><strong>Time Taken</strong> — how long they actually spent deciding</li>
+            <li><strong>Confidence</strong> — how confident they felt about their choice (1–5 scale)</li>
+            <li><strong>Result Satisfaction</strong> — how satisfied they were with the outcome (1–5 scale)</li>
+            <li><strong>External Influence</strong> — what outside factor, if any, influenced the decision</li>
+        </ul>
 
-        <!-- bubble chart -->
-        <div id="chart-panel">
-            <div id="chart-header">
-                <span id="breadcrumb">All Decisions</span>
-                <button id="backBtn" onclick="zoomBack()">← Back</button>
-            </div>
-            <div id="level-label">Showing: Decision Categories</div>
-            <svg id="bubble-svg"></svg>
-            <div id="legend">
-                Bubble size = number of decisions &nbsp;·&nbsp; Click to drill down
+        <div id="influence-legend">
+            <h3>What do the influence labels mean?</h3>
+            <p>Each decision was recorded with <em>one</em> external influence (mutually exclusive). Here's what each means:</p>
+            <div class="inf-grid">
+                <div class="inf-item"><span class="inf-dot" style="background:#f4917e"></span><strong>Social Pressure</strong> — felt obligated due to social expectations</div>
+                <div class="inf-item"><span class="inf-dot" style="background:#7ec8e3"></span><strong>Environment</strong> — influenced by surroundings or context (e.g. walking past a restaurant)</div>
+                <div class="inf-item"><span class="inf-dot" style="background:#85d9b0"></span><strong>Friends / Family</strong> — influenced by a suggestion or preference from someone close</div>
+                <div class="inf-item"><span class="inf-dot" style="background:#f7d48a"></span><strong>Recommendations</strong> — influenced by a review, app, or third-party suggestion</div>
+                <div class="inf-item"><span class="inf-dot" style="background:#c49ee0"></span><strong>Other</strong> — an external factor that doesn't fit the above categories</div>
+                <div class="inf-item"><span class="inf-dot" style="background:#f4a4c8"></span><strong>No Influence</strong> — the decision was made independently with no external input</div>
             </div>
         </div>
 
-        <!-- bar charts -->
-        <div id="story-panel">
-
-            <div class="story-section">
-                <p>Click any bubble to drill down. Click a category to filter the charts on the right.</p>
-
-                <div class="stats-row">
-                    <div class="stat-box">
-                        <span class="stat-num">540</span>
-                        <span class="stat-lbl">total decisions</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-num">6</span>
-                        <span class="stat-lbl">categories</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-num">173</span>
-                        <span class="stat-lbl">most: food</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-num">3.7</span>
-                        <span class="stat-lbl">avg satisfaction</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-num">5</span>
-                        <span class="stat-lbl">influence types</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-num">1.96</span>
-                        <span class="stat-lbl">lowest: social pressure</span>
-                    </div>
+        <div id="scale-legend">
+            <h3>Confidence &amp; Satisfaction scales</h3>
+            <div class="scale-row">
+                <div class="scale-item">
+                    <strong>1</strong> — Not at all / would choose differently
+                </div>
+                <div class="scale-item">
+                    <strong>3</strong> — Neutral / indifferent
+                </div>
+                <div class="scale-item">
+                    <strong>5</strong> — Very confident / very satisfied
                 </div>
             </div>
+        </div>
+    </div>
+</section>
 
-            <div class="story-section">
-                <p>Decisions made under <strong>Social Pressure</strong> had an average satisfaction of just 1.96/5. <strong>Friends & Family</strong> led to the highest at 4.17/5.</p>
-                <div id="bar-chart-title" class="chart-title">Influence vs Satisfaction — All Categories</div>
-                <svg id="bar-svg"></svg>
-            </div>
+<!-- ── MAIN VIS ────────────────────────────────── -->
+<div id="main-layout">
 
-            <div class="story-section">
-                <p>Decisions made in <strong>10–15 minutes</strong> had the highest average satisfaction (4.18/5). Very quick and very long decisions both scored around 3.1/5.</p>
-                <div id="time-chart-title" class="chart-title">Time Taken vs Satisfaction — All Categories</div>
-                <svg id="time-svg"></svg>
-            </div>
-
+    <!-- LEFT: sticky bubble chart -->
+    <div id="chart-panel">
+        <div id="chart-header">
+            <span id="breadcrumb">All Decisions</span>
+            <button id="backBtn" onclick="zoomBack()">← Back</button>
+        </div>
+        <div id="level-label">Showing: Decision Categories</div>
+        <svg id="bubble-svg"></svg>
+        <div id="legend">
+            Bubble size = number of decisions &nbsp;·&nbsp; Click to drill down through levels
         </div>
     </div>
 
-    <script src="js/main.js"></script>
+    <!-- RIGHT: scrolling panels -->
+    <div id="story-panel">
+
+        <!-- Q1 -->
+        <div class="story-section">
+            <p>Click any bubble to drill down through 6 levels of detail. <strong>When you click a category bubble, both charts on the right will automatically update to show only that category's data.</strong> Use ← Back to return and reset the charts.</p>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-num">540</span>
+                    <span class="stat-lbl">total decisions</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">6</span>
+                    <span class="stat-lbl">categories</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">173</span>
+                    <span class="stat-lbl">most: food</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">3.7</span>
+                    <span class="stat-lbl">avg satisfaction</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">5</span>
+                    <span class="stat-lbl">influence types</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">1.96</span>
+                    <span class="stat-lbl">lowest: social pressure</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="story-section">
+            <p>Each bar shows the full distribution of satisfaction scores (1–5) for that influence type. <strong>Social Pressure</strong> is almost entirely 1s and 2s. <strong>Friends &amp; Family</strong> is almost entirely 4s and 5s.</p><p class="interaction-hint">👆 Click an influence bar to update the Time chart below to show only that influence's time data — revealing how long people take when influenced by different factors.</p>
+            <div id="bar-chart-title" class="chart-title">Influence vs Satisfaction — All Categories</div>
+            <svg id="bar-svg"></svg>
+        </div>
+
+        <!-- Q3 -->
+        <div class="story-section">
+            <p>Each bar shows the full distribution of satisfaction scores per time range. Quick decisions (0–5 min) have the most spread. The 10–30 minute range skews heavily toward 4s and 5s.</p><p class="interaction-hint">👆 This chart updates automatically when you click an influence bar above, or when you drill into a category bubble on the left.</p>
+            <div id="time-chart-title" class="chart-title">Time Taken vs Satisfaction — All Categories</div>
+            <svg id="time-svg"></svg>
+        </div>
+
+
+    </div>
+</div>
+
+<div id="footer">
+    <p>CPSC 582 · Data Visualization · Hareem Arif · 540 observations</p>
+</div>
+
+<script src="js/main.js"></script>
 </body>
 </html>
